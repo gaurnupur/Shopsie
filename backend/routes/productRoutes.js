@@ -23,10 +23,10 @@ router
   .post(authenticate, authorizeAdmin, formidable(), addProduct);
 
 router.route("/allProducts").get(fetchAllProducts);
-router.route("/:id/reviews").post(authenticate, checkId, addProductReview);
-
 router.get("/top", fetchTopProducts);
 router.get("/new", fetchNewProducts);
+
+router.route("/:id/reviews").post(authenticate, checkId, addProductReview);
 
 router
   .route("/:id")
